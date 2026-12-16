@@ -50,6 +50,8 @@ import {
   SiRust,
   SiWebrtc,
   SiC,
+  SiDocker,
+  SiSqlite,
 } from "react-icons/si";
 type TechIcon = ComponentType<{ className?: string }>;
 import { TbPlugConnected } from "react-icons/tb";
@@ -95,7 +97,9 @@ type TechKey =
   | "openai"
   | "rust"
   | "webrtc"
-  | "c";
+  | "c"
+  | "docker"
+  | "sqlite";
 
 type TechItem =
   | TechKey
@@ -192,6 +196,8 @@ const iconMap: Record<TechKey, TechIcon> = {
   rust: SiRust,
   webrtc: SiWebrtc,
   c: SiC,
+  docker: SiDocker,
+  sqlite: SiSqlite,
 };
 
 const techNames: Record<TechKey, string> = {
@@ -236,6 +242,8 @@ const techNames: Record<TechKey, string> = {
   rust: "rust",
   webrtc: "webrtc",
   c: "c",
+  sqlite: "sqlite",
+  docker: "docker",
 };
 
 const isYouTubeUrl = (url: string) =>
@@ -693,10 +701,10 @@ const projects: Project[] = [
     lightModeSrc: "/project-image/zenocode.png",
     video: "",
     description:
-      "Minimal terminal coding harness that runs bash commands and edits code inside a sandboxed workspace, spawn subagents to explore the codebase and does compaction to maintain context-window.",
-    tech: ["python", "openai"],
-    github: "https://github.com/anuzx/ZenoCode",
-    live: "https://x.com/0xzdev/status/2106736513639919728",
+      "Self-improving, always-on coding agent with event inbox/outbox, timers and schedules, file-based memory consolidated by dreaming, sandboxed bash/read/write/edit tools, subagents for codebase exploration, and compaction to stay within the context window.",
+    tech: ["python", "openai", "docker", "sqlite"],
+    github: "https://github.com/anuzx/zenoCode",
+    live: "https://x.com/0xzdev/status/2132859366814740500",
     backgroundImage: "/image copy 2.png",
   },
   {
@@ -828,10 +836,25 @@ const projects: Project[] = [
     src: "/project-image/compressor.png",
     lightModeSrc: "/project-image/compressor.png",
     video: "",
-    description: "implemented huffman compressor in C",
+    description:
+      "built a lossless file compressor utility using Huffman coding algorithm in C",
     tech: ["c"],
     github: "https://github.com/anuzx/compressor",
-    live: "",
+    live: "https://x.com/0xzdev/status/2125019103350136932",
+    backgroundImage: "/image copy 2.png",
+  },
+
+  {
+    title: "unix shell",
+    categories: ["systems"],
+    src: "/project-image/shell.png",
+    lightModeSrc: "/project-image/shell.png",
+    video: "",
+    description:
+      "minimal unix shell in rust for daily usecase with builtins like : exit, cd, cat, echo and pipe functionality",
+    tech: ["rust"],
+    github: "https://github.com/anuzx/rusty-shell",
+    live: "https://x.com/0xzdev/status/2126394624428359718",
     backgroundImage: "/image copy 2.png",
   },
   {

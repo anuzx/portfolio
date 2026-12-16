@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { posts } from "@/lib/posts";
 
 export const metadata: Metadata = {
-  title: "Blog | Anuj",
+  title: "Blog",
   description:
     "Thoughts on software engineering, web development, and technology",
 };
@@ -44,8 +44,6 @@ export default async function BlogIndex() {
                       {p.title}
                     </h2>
 
-                    {/* Mobile Arrow */}
-                    <ArrowRight className="h-4 w-4 -rotate-45 text-neutral-400 md:hidden" />
                   </div>
 
                   <p className="font-custom2 line-clamp-2 max-w-2xl text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">

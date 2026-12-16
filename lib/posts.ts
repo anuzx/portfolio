@@ -7,6 +7,21 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    title:
+      "AI Inference part 2: how to run llms across many gpus without burning money",
+    description:
+      "This article explains how to run LLMs across multiple GPUs without burning money—covering GPU memory, parallelism strategies, and practical optimization techniques for cost-efficient inference at scale.",
+    date: "2026-12-3",
+    url: "https://x.com/0xzdev/status/2128518633810985356",
+  },
+  {
+    title: "Introduction to AI Inference: How LLMs Serve Millions at Scale ?",
+    description:
+      "This article breaks down how AI inference works—covering the prefill and decode phases, inference engines, key performance metrics, and the optimization techniques that make serving LLMs fast and efficient.",
+    date: "2026-11-30",
+    url: "https://x.com/0xzdev/status/2127454348682887502",
+  },
+  {
     title: "Vulnerabilities Every Developer Should Know—[Part 1]",
     description:
       "This article explores four critical security vulnerabilities every backend engineer should understand",

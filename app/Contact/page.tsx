@@ -157,7 +157,7 @@ export default function Contact() {
                 />
               </a>
               <a
-                href="https://www.linkedin.com/in/anuj-parasar-0a905b360/"
+                href="https://www.linkedin.com/in/anujx11"
                 target="_blank"
                 rel="noopener noreferrer"
               >

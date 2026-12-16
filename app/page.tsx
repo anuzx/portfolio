@@ -12,12 +12,12 @@ const socials = [
   { name: "GitHub", href: "https://github.com/anuzx" },
   {
     name: "LinkedIn",
-    href: "https://www.linkedin.com/in/anuj-parasar-0a905b360",
+    href: "https://www.linkedin.com/in/anujx11",
   },
   { name: "X", href: "https://x.com/0xzdev" },
   {
     name: "Resume",
-    href: "https://drive.google.com/file/d/1cT_ACJ2rHHBRTR6NCcktWDgEL8GT99UY/view?usp=sharing",
+    href: "https://drive.google.com/file/d/1kCMKE_eH8u104CSAToqn_Pupidy1euXN/view?usp=sharing",
   },
 ];
 

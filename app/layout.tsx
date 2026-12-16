@@ -14,7 +14,10 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "anuzx",
+  title: {
+    default: "anuzx",
+    template: "%s | anuzx",
+  },
   description: "Focused on building robust backends & resilient systems",
   openGraph: {
     title: "anuzx",

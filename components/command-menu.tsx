@@ -97,7 +97,7 @@ export function CommandMenu() {
         } else if (key === "l") {
           e.preventDefault();
           runCommand(() =>
-            openExternal("https://www.linkedin.com/in/anuj-parasar-0a905b360/"),
+            openExternal("https://www.linkedin.com/in/anujx11"),
           );
         } else if (key === "g") {
           e.preventDefault();
@@ -227,7 +227,7 @@ export function CommandMenu() {
               onSelect={() =>
                 runCommand(() =>
                   openExternal(
-                    "https://www.linkedin.com/in/anuj-parasar-0a905b360",
+                    "https://www.linkedin.com/in/anujx11",
                   ),
                 )
               }
