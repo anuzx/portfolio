@@ -22,9 +22,9 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="w-full bg-neutral-50 dark:bg-neutral-950">
-      <div className="mx-auto w-full max-w-4xl px-8 sm:px-10 md:px-20">
-        <div className="mt-12 border-t border-neutral-200/70 pt-6 pb-6 dark:border-neutral-800/70">
+    <footer className="w-full">
+      <div className="mx-auto w-full max-w-4xl border-x border-neutral-200/80 bg-neutral-50 px-8 pt-12 sm:px-10 md:px-20 dark:border-neutral-800/80 dark:bg-neutral-950">
+        <div className="border-t border-neutral-200/70 pt-6 pb-6 dark:border-neutral-800/70">
           <ul className="flex flex-row flex-wrap items-center gap-5">
             {socialLinks.map((link) => {
               const IconComponent = link.icon;

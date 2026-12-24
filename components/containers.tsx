@@ -6,7 +6,7 @@ const Container = ({ children, className }: {
 }) => {
   return (
 
-    <div className={cn("relative max-w-4xl mx-auto w-full h-full bg-neutral-50 dark:bg-neutral-950 px-8 sm:px-10 md:px-14", className)}>{children}</div>
+    <div className={cn("relative max-w-4xl mx-auto w-full h-full border-x border-neutral-200/80 bg-neutral-50 dark:border-neutral-800/80 dark:bg-neutral-950 px-8 sm:px-10 md:px-14", className)}>{children}</div>
   )
 }
 

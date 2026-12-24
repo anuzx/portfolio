@@ -61,7 +61,7 @@ const Navbar = () => {
           borderRadius: "2.5rem",
         }}
         transition={{ type: "spring", stiffness: 100, damping: 20 }}
-        className="font-custom fixed inset-x-0 top-0 z-50 mx-auto flex w-full max-w-full items-center bg-neutral-50/80 px-4 py-3 tracking-wide text-neutral-900 backdrop-blur-lg transition-colors duration-300 dark:bg-neutral-950/70 dark:text-neutral-50"
+        className="font-custom2 fixed inset-x-0 top-0 z-50 mx-auto flex w-full max-w-full items-center bg-neutral-50/80 px-4 py-3 text-neutral-900 backdrop-blur-lg transition-colors duration-300 dark:bg-neutral-950/70 dark:text-neutral-50"
       >
         <div
           className="flex w-full items-center justify-between"

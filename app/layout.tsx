@@ -6,6 +6,7 @@ import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "sonner";
+import BackgroundStickers from "@/components/background-stickers";
 
 
 const instrumentSerif = Instrument_Serif({
@@ -14,10 +15,7 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: "anuzx",
-    template: "%s | anuzx",
-  },
+  title: "anuzx",
   description: "Focused on building robust backends & resilient systems",
   openGraph: {
     title: "anuzx",
@@ -41,13 +39,14 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>{/* 🛠 Important for dark mode */}
       <body
-        className={`${instrumentSerif.className} antialiased bg-neutral-50 dark:bg-neutral-950 transition-colors duration-300 [--pattern-fg:var(--color-neutral-200)]`}
+        className={`${instrumentSerif.className} page-surface antialiased transition-colors duration-300 [--pattern-fg:var(--color-neutral-200)]`}
       >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <Analytics />
           <SpeedInsights />
+          <BackgroundStickers />
           <Navbar />
-          <main className="min-h-screen">{children}</main>
+          <main className="relative z-10 min-h-screen">{children}</main>
           <Toaster />
         </ThemeProvider>
       </body>
