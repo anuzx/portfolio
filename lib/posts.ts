@@ -7,17 +7,25 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    title: "Understanding RL Environments from First Principles",
+    description:
+      "This article breaks down what a reinforcement learning environment actually is covering agents, states, actions, rewards, episodes, and the reset loop and how to design one from first principles.",
+
+    date: "2026-12-19",
+    url: "https://x.com/0xzdev/status/2134088680231113124",
+  },
+  {
     title:
       "AI Inference part 2: how to run llms across many gpus without burning money",
     description:
-      "This article explains how to run LLMs across multiple GPUs without burning money—covering GPU memory, parallelism strategies, and practical optimization techniques for cost-efficient inference at scale.",
+      "This article explains how to run LLMs across multiple GPUs without burning money, covering GPU memory, parallelism strategies, and practical optimization techniques for cost-efficient inference at scale.",
     date: "2026-12-3",
     url: "https://x.com/0xzdev/status/2128518633810985356",
   },
   {
     title: "Introduction to AI Inference: How LLMs Serve Millions at Scale ?",
     description:
-      "This article breaks down how AI inference works—covering the prefill and decode phases, inference engines, key performance metrics, and the optimization techniques that make serving LLMs fast and efficient.",
+      "This article breaks down how AI inference works covering the prefill and decode phases, inference engines, key performance metrics, and the optimization techniques that make serving LLMs fast and efficient.",
     date: "2026-11-30",
     url: "https://x.com/0xzdev/status/2127454348682887502",
   },

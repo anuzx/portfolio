@@ -56,7 +56,42 @@
   --muted-foreground: oklch(0.705 0.015 286.067);
   --border: oklch(0.274 0.006 286.033);
   --pattern-fg: #404040;
+}
 
+.sticker-art {
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.14));
+}
+
+.dark .sticker-art {
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.35));
+}
+
+/* Diagonal striped page background. Light mode uses subtle dark lines like
+   rakshity.me; dark mode alternates thin white and gray lines. */
+.page-surface {
+  background-color: #fafafa;
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.1) 0,
+    rgba(0, 0, 0, 0.1) 1px,
+    transparent 1px,
+    transparent 8px
+  );
+}
+
+.dark .page-surface {
+  background-color: #0a0a0a;
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1) 0,
+    rgba(255, 255, 255, 0.1) 0.5px,
+    transparent 0.5px,
+    transparent 112px,
+    rgba(156, 163, 175, 0.18) 112px,
+    rgba(156, 163, 175, 0.18) 112.5px,
+    transparent 112.5px,
+    transparent 224px
+  );
 }
 
 /* === Minimal SVG Underline Animation (Elara style) === */

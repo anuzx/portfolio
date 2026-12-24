@@ -384,20 +384,21 @@ const ProjectCard = ({
 
             {/* Floating screenshot - The signature Narsi move */}
             <motion.div
-              className="absolute bottom-0 left-1/2 z-20 w-[340px] max-w-[90%] rounded-t-[6px] border-x border-t border-neutral-200 bg-white p-[2px] pb-0 shadow-2xl dark:border-neutral-800 dark:bg-neutral-950"
+              className="absolute bottom-0 left-1/2 z-20 w-[340px] max-w-[90%] overflow-hidden rounded-t-[6px] border-x border-t border-neutral-200 bg-white p-[2px] pb-0 shadow-2xl dark:border-neutral-800 dark:bg-neutral-950"
               variants={{
-                rest: { height: "76%", y: 0, x: "-50%" },
-                hover: { height: "70%", y: 4, x: "-50%" }, // floats down/shrinks slightly
+                rest: { y: 0, scale: 1, x: "-50%" },
+                hover: { y: 4, scale: 0.97, x: "-50%" }, // floats down/shrinks slightly
               }}
               transition={{ type: "spring", stiffness: 260, damping: 20 }}
             >
-              <div className="w-full rounded-t-[4px]">
+              <div className="w-full overflow-hidden rounded-t-[4px]">
                 <Image
                   src={imageSrc}
                   alt={`${project.title} preview`}
-                  width={600}
-                  height={400}
-                  className="size-full object-cover object-top"
+                  width={0}
+                  height={0}
+                  sizes="(max-width: 768px) 90vw, 340px"
+                  className="block h-auto w-full"
                 />
               </div>
             </motion.div>
@@ -538,15 +539,14 @@ const ProjectListItem = ({
   starCount?: number;
 }) => {
   const href = project.live || project.github;
+  const actionClass =
+    "font-custom2 text-xs text-neutral-500 underline decoration-neutral-300 underline-offset-4 transition-colors hover:text-neutral-900 hover:decoration-neutral-500 dark:text-neutral-400 dark:decoration-neutral-700 dark:hover:text-neutral-100 dark:hover:decoration-neutral-400";
 
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
+    <div
       data-preview-row=""
       onMouseEnter={onActivate}
-      className={`group relative -mx-2 grid grid-cols-[2rem_1fr] gap-x-3 rounded-lg px-2 py-3 transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 sm:grid-cols-[2.5rem_1fr] sm:gap-x-4 ${
+      className={`group relative -mx-2 grid grid-cols-[2rem_1fr] gap-x-3 rounded-lg px-2 py-3 transition-colors duration-200 sm:grid-cols-[2.5rem_1fr] sm:gap-x-4 ${
         active
           ? "bg-neutral-200/80 dark:bg-neutral-900/60"
           : "hover:bg-neutral-200/80 dark:hover:bg-neutral-900/60"
@@ -562,40 +562,62 @@ const ProjectListItem = ({
         {String(idx + 1).padStart(2, "0")}
       </span>
       <div className="min-w-0">
-        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <h3 className="font-custom2 text-sm font-medium tracking-tight text-neutral-900 dark:text-neutral-100">
-            {project.title}
-            <span className="ml-1 inline-block text-neutral-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 dark:text-neutral-500">
-              ↗
-            </span>
-          </h3>
-          <span className="font-custom2 text-xs text-neutral-400 dark:text-neutral-500">
-            {project.categories.join(" · ")}
-          </span>
-          <StarCount count={starCount} />
-          {project.status === "building" && (
-            <span className="font-custom2 text-[10px] tracking-widest text-red-400 uppercase dark:text-red-400">
-              building
-            </span>
-          )}
-          {project.status === "not-started" && (
-            <span className="font-custom2 text-[10px] tracking-widest text-neutral-400 uppercase dark:text-neutral-500">
-              not started
-            </span>
-          )}
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <h3 className="font-custom2 text-sm font-medium tracking-tight text-neutral-900 dark:text-neutral-100">
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                >
+                  {project.title}
+                  <span className="ml-1 inline-block text-neutral-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 dark:text-neutral-500">
+                    ↗
+                  </span>
+                </a>
+              </h3>
+              <span className="font-custom2 text-xs text-neutral-400 dark:text-neutral-500">
+                {project.categories.join(" · ")}
+              </span>
+              <StarCount count={starCount} />
+              {project.status === "building" && (
+                <span className="font-custom2 text-[10px] tracking-widest text-red-400 uppercase dark:text-red-400">
+                  building
+                </span>
+              )}
+              {project.status === "not-started" && (
+                <span className="font-custom2 text-[10px] tracking-widest text-neutral-400 uppercase dark:text-neutral-500">
+                  not started
+                </span>
+              )}
+            </div>
+            <p className="font-custom2 mt-1 line-clamp-2 text-sm leading-6 text-neutral-600 transition-colors group-hover:text-neutral-800 dark:text-neutral-400 dark:group-hover:text-neutral-300">
+              {project.description}
+            </p>
+            <p className="font-custom2 mt-1.5 text-xs text-neutral-400 dark:text-neutral-500">
+              {project.tech
+                .map((item) =>
+                  typeof item === "string" ? techNames[item] : item.label,
+                )
+                .join(" · ")}
+            </p>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-3">
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={actionClass}
+            >
+              GitHub
+            </a>
+          </div>
         </div>
-        <p className="font-custom2 mt-1 line-clamp-2 text-sm leading-6 text-neutral-600 transition-colors group-hover:text-neutral-800 dark:text-neutral-400 dark:group-hover:text-neutral-300">
-          {project.description}
-        </p>
-        <p className="font-custom2 mt-1.5 text-xs text-neutral-400 dark:text-neutral-500">
-          {project.tech
-            .map((item) =>
-              typeof item === "string" ? techNames[item] : item.label,
-            )
-            .join(" · ")}
-        </p>
       </div>
-    </a>
+    </div>
   );
 };
 
@@ -713,7 +735,8 @@ const projects: Project[] = [
     src: "/project-image/loadbalancer.png",
     lightModeSrc: "/project-image/loadbalancer.png",
     video: "https://www.youtube.com/watch?v=QfwipziAZyA",
-    description: "L7 Load Balancer in go with pluggable algorithm selection.",
+    description:
+      "L7 Load Balancer in go with pluggable algorithm selection and health check on the servers",
     tech: ["go"],
     github: "https://github.com/anuzx/load_balancer",
     live: "https://x.com/0xzdev/status/2102756997703840221",
@@ -867,6 +890,19 @@ const projects: Project[] = [
     tech: ["rust"],
     github: "https://github.com/anuzx/tcp_echo_server",
     live: "https://x.com/0xzdev/status/2109741180162576530",
+    backgroundImage: "/image copy 2.png",
+  },
+  {
+    title: "port scanner",
+    categories: ["systems"],
+    src: "/project-image/pscan.png",
+    lightModeSrc: "/project-image/pscan.png",
+    video: "",
+    description:
+      "mini port scanner utility to find open, close ports on a target IP built in C",
+    tech: ["c"],
+    github: "https://github.com/anuzx/pscan",
+    live: "",
     backgroundImage: "/image copy 2.png",
   },
   {

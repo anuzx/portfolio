@@ -5,7 +5,6 @@ import { ArrowRight } from "lucide-react";
 import { posts } from "@/lib/posts";
 
 export const metadata: Metadata = {
-  title: "Blog",
   description:
     "Thoughts on software engineering, web development, and technology",
 };
@@ -20,7 +19,7 @@ export default async function BlogIndex() {
             <span className="link--elara">All writings</span>
           </h1>
 
-          <p className="font-custom2 mt-1 max-w-xl text-sm leading-relaxed tracking-tight text-neutral-600 dark:text-neutral-400">
+          <p className="font-custom2 mt-4 max-w-xl text-sm leading-relaxed tracking-tight text-neutral-600 dark:text-neutral-400">
             I write about software engineering, scalable systems, AI, backend
             architecture, and modern web development.
           </p>
